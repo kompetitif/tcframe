@@ -1,0 +1,56 @@
+.illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.box {
+  fill: #fff;
+  stroke: var(--site-ink);
+  stroke-width: 2;
+}
+
+.cable {
+  fill: none;
+  stroke: var(--site-ink);
+  stroke-width: 2.6;
+}
+
+.code {
+  fill: var(--site-ink);
+  font-family: 'JetBrains Mono Variable', var(--ifm-font-family-monospace);
+  font-size: 15px;
+  font-variant-ligatures: none;
+  white-space: pre;
+}
+
+.keySide {
+  fill: #d6dce5;
+  stroke: #d6dce5;
+}
+
+.keyTop {
+  fill: #fff;
+}
+
+.red .keySide {
+  fill: #9c130e;
+  stroke: #9c130e;
+}
+
+.red .keyTop {
+  fill: #e2342c;
+}
+
+.tick,
+.cross {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tick {
+  stroke: var(--site-ink);
+}
