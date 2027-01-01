@@ -1,71 +1,120 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+/* The design is based on https://github.com/kompetitif/kompetitif.id. */
 
-/* You can override the default Infima variables here. */
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
 :root {
-  --ifm-color-primary: #2b3137;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 14px;
-  --ifm-link-color: #3b73b9;
-  --ifm-navbar-link-hover-color: #3b73b9;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --site-ink: #201b15;
+  --site-border: #51473d;
+  --site-radius: 6px;
+
+  /* Graph paper. */
+  --site-paper:
+    linear-gradient(rgb(32 27 21 / 5%) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(32 27 21 / 5%) 1px, transparent 1px) 0 0 / 24px
+      24px,
+    #e1ecfa;
+
+  --ifm-global-radius: 4px;
+
+  --ifm-font-family-base:
+    'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --ifm-heading-font-weight: 800;
+
+  --ifm-background-color: #fdfdfd;
+  --ifm-background-surface-color: #fdfdfd;
+  --ifm-font-color-base: var(--site-ink);
+  --ifm-heading-color: var(--site-ink);
+  --ifm-navbar-link-color: var(--site-ink);
+
+  --ifm-color-primary: #111111;
+  --ifm-color-primary-dark: #0b0b0b;
+  --ifm-color-primary-darker: #080808;
+  --ifm-color-primary-darkest: #000000;
+  --ifm-color-primary-light: #2b2b2b;
+  --ifm-color-primary-lighter: #333333;
+  --ifm-color-primary-lightest: #4a4a4a;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #3b73b9;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+.markdown a:not(.hash-link) {
+  text-decoration: underline;
 }
 
-pre code {
-  padding: 10px !important;
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
 }
 
-h2 > code {
-  font-size: 18px;
+/* Navbar */
+
+/* A border that does not take up space. */
+.navbar {
+  box-shadow: 0 1px 0 var(--ifm-color-emphasis-300);
 }
 
-h3 > code {
-  font-size: 16px;
+/* Like the homepage title. */
+.navbar__title {
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
-.table-of-contents code {
-  font-size: 12px;
+.navbar__link {
+  border-radius: var(--ifm-global-radius);
 }
 
+.navbar__items .navbar__link:hover {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.navbar__link--active,
+.menu__link--active,
 .table-of-contents__link--active {
-  font-weight: 700;
+  font-weight: var(--ifm-font-weight-bold);
 }
 
-h2:has(code) + div > div > pre,
-h3:has(code) + div > div > pre,
-h4:has(code) + div > div > pre {
-  margin-top: -15px !important;
+/* Footer */
+
+.footer {
+  --ifm-footer-background-color: transparent;
+  --ifm-footer-color: var(--site-ink);
+  --ifm-footer-link-color: var(--site-ink);
+
+  border-top: 1px solid var(--ifm-color-emphasis-300);
 }
 
-li > p:has(strong) {
-  margin-bottom: 0;
+.footer__copyright a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-li > p:has(strong) + p {
-  margin-top: 6px !important;
-}
+/* The API pages have code in their headings. */
+.docs-wrapper {
+  h2 > code {
+    font-size: 18px;
+  }
 
-.navbar__link--active {
-  background-color: var(--ifm-menu-color-background-active);
-  border-radius: .25rem;
+  h3 > code {
+    font-size: 16px;
+  }
+
+  .table-of-contents code {
+    font-size: 12px;
+  }
+
+  :is(h2, h3, h4):has(code) + div > div > pre {
+    margin-top: -15px;
+  }
+
+  li > p:has(strong) {
+    margin-bottom: 0;
+  }
+
+  li > p:has(strong) + p {
+    margin-top: 6px;
+  }
 }

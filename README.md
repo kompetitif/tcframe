@@ -1,19 +1,19 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/ia-toki/tcframe/master/web/static/img/logo.png" height="65" />
+  <img src="https://raw.githubusercontent.com/kompetitif/tcframe/master/web/static/img/logo.png" height="65" />
 
   <h1>TCFrame</h1>
 
   A test case generation framework for competitive programming problems.
  
-  <img alt="CI" src="https://github.com/ia-toki/tcframe/workflows/ci/badge.svg"/>
-  <a href="https://github.com/ia-toki/tcframe/blob/master/LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/ia-toki/tcframe.svg"/></a>
+  <img alt="CI" src="https://github.com/kompetitif/tcframe/workflows/ci/badge.svg"/>
+  <a href="https://github.com/kompetitif/tcframe/blob/master/LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/kompetitif/tcframe.svg"/></a>
 </div>
 
 <br>
 
 TCFrame is a C++ framework for generating test cases of competitive programming problems. This framework helps problem writers prepare test cases in a structured manner and ensures that the generated test cases are valid according to the specified constraints.
 
-Consult the complete documentation at https://tcframe.toki.id.
+Consult the complete documentation at https://tcframe.kompetitif.dev.
 
 Example high-level usage:
 

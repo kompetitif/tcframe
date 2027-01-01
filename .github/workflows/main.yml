@@ -23,28 +23,43 @@ jobs:
       - name: Upload code coverage report
         run: bash <(curl -s https://codecov.io/bash)
 
-  deploy-web:
-    if: github.ref == 'refs/heads/master' && github.repository_owner == 'ia-toki'
-    runs-on: ubuntu-latest
-    env:
-      HOST: ${{ secrets.HOST }}
-      KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
+  build-web:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: web
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 50
+      - uses: actions/checkout@v7
 
-      - name: Set up node
-        uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
 
-      - name: Build
-        run: |
-          cd web
-          npm ci
-          npm run build
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: web/build
+          include-hidden-files: true
+
+  deploy-web:
+    needs: build-web
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository_owner == 'kompetitif'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    concurrency: deploy-web
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: web
+          path: build
 
       - name: Install SSH key
         uses: shimataro/ssh-key-action@v2
@@ -53,4 +68,6 @@ jobs:
           known_hosts: ${{ secrets.KNOWN_HOSTS }}
 
       - name: Rsync
-        run: rsync -avzh web/build/ root@${HOST}:/var/www/html/tcframe --delete
+        env:
+          HOST: ${{ secrets.HOST }}
+        run: rsync -avzh build/ "root@${HOST}:/var/www/html/tcframe.kompetitif.dev" --delete
